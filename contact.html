@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | LM Photography</title>
+   <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="about-nav">
+    <h1 class="logo">LM Photography</h1>
+    <div class="menu-toggle">☰</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+   <style>
+    body {
+      font-family: 'Lora', serif;
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+    }
+    .contact-section {
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 30px;
+      background: rgba(238, 236, 236, 0.05);
+      border-radius: 10px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form input, form textarea, form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    form input, form textarea {
+      background: #222;
+      color: #fff;
+    }
+    form button {
+      background: #ff6600;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: bold;
+    }
+    form button:hover {
+      background: #e65c00;
+    }
+    #form-status {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+  <!-- Contact Section -->
+  <body>
+
+  <section class="contact-section">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <input type="text" name="from_name" placeholder="Your Name" required>
+      <input type="email" name="from_email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+
+
+<!-- Success/Error Message -->
+<p id="form-status"></p>
+
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 LM Photography | All Rights Reserved</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+   
+<script>
+  (function(){
+    emailjs.init("lhskTo_x8tOHnsS6b");
+  })();
+
+  document.getElementById("contact-form").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    emailjs.sendForm(
+      "service_8jhtiwe",   
+      "template_0elfv84",  
+      this,
+      "lhskTo_x8tOHnsS6b" 
+    )
+    .then(() => {
+      alert("✅ Message sent successfully!");
+      this.reset();
+    }, (error) => {
+      alert("❌ Failed to send. Error: " + JSON.stringify(error));
+    });
+  });
+</script>
+
+</script>
+<script src="js/script.js"></script>
+
+
+</body>
+</html>
